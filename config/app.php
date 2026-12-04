@@ -7,7 +7,7 @@ declare(strict_types=1);
  */
 return [
     'name'     => $_ENV['APP_NAME']     ?? 'Astral Forum',
-    'version'  => $_ENV['APP_VERSION']  ?? '1.0.0',
+    'version'  => $_ENV['APP_VERSION']  ?? '1.2.0',
     'env'      => $_ENV['APP_ENV']      ?? 'production',
     'debug'    => filter_var($_ENV['APP_DEBUG'] ?? false, FILTER_VALIDATE_BOOLEAN),
     'timezone' => $_ENV['APP_TIMEZONE'] ?? 'UTC',
@@ -19,8 +19,10 @@ return [
     'github_url'  => $_ENV['ASTRAL_GITHUB_URL']  ?? 'https://github.com/astral-php',
     'website_url' => $_ENV['ASTRAL_WEBSITE_URL'] ?? 'https://github.com/astral-php',
 
-    // Nova maroon-light — famille UI Astral (alignée palettes astral-nova-css)
+    // Nova maroon-light + canvas pale (Nova CSS 1.5)
     'nova_theme'   => 'maroon-light',
+    'nova_mode'    => 'light',
+    'nova_canvas'  => 'pale',
     'primary'      => $_ENV['FORUM_PRIMARY']      ?? '#9f1239',
     'primary_soft' => $_ENV['FORUM_PRIMARY_SOFT'] ?? '#fce7ef',
 

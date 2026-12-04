@@ -10,6 +10,7 @@ use App\Controllers\Admin\UserController as AdminUserController;
 use App\Controllers\AuthController;
 use App\Controllers\FaqProposalController;
 use App\Controllers\ForumController;
+use App\Controllers\HelpController;
 use App\Controllers\HomeController;
 use App\Controllers\PostController;
 use App\Controllers\ProfileController;
@@ -29,6 +30,7 @@ return function (Router $router): void {
     $router->group('', function (Router $router): void {
 
     $router->get('/', HomeController::class, 'index');
+    $router->get('/help/markdown', HelpController::class, 'markdown');
     $router->get('/search', SearchController::class, 'index');
 
     $router->get('/login',     AuthController::class, 'loginForm')->middleware(GuestMiddleware::class);

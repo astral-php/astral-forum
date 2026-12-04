@@ -31,6 +31,7 @@ $old = $old ?? [];
                 </p>
                 <textarea class="input" id="description" name="description" required rows="10"
                           placeholder="Rédigez ici la réponse complète…"><?= htmlspecialchars((string) ($old['description'] ?? ''), ENT_QUOTES, 'UTF-8') ?></textarea>
+                <?php require BASE_PATH . '/views/partials/markdown-hint.php'; ?>
                 <?php if (!empty($errors['description'])): ?>
                     <p class="field-error"><?= htmlspecialchars((string) $errors['description'][0], ENT_QUOTES, 'UTF-8') ?></p>
                 <?php endif ?>

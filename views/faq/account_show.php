@@ -8,7 +8,7 @@
         </span>
     </p>
     <div style="white-space:pre-wrap;background:var(--panel);border:1px solid var(--line);border-radius:0.85rem;padding:1rem;margin:1rem 0">
-        <?= htmlspecialchars($submission->description, ENT_QUOTES, 'UTF-8') ?>
+        <div class="markdown-body"><?= $markdown->toHtml($submission->description) ?></div>
     </div>
     <?php if ($submission->review_note): ?>
         <p><strong>Note admin :</strong> <?= htmlspecialchars($submission->review_note, ENT_QUOTES, 'UTF-8') ?></p>

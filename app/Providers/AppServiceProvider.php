@@ -12,6 +12,7 @@ use App\Controllers\Admin\UserController as AdminUserController;
 use App\Controllers\AuthController;
 use App\Controllers\FaqProposalController;
 use App\Controllers\ForumController;
+use App\Controllers\HelpController;
 use App\Controllers\HomeController;
 use App\Controllers\PostController;
 use App\Controllers\ProfileController;
@@ -41,6 +42,7 @@ use App\Services\PostWriteService;
 use App\Services\SearchService;
 use App\Services\TopicNotificationService;
 use App\Services\TopicWriteService;
+use App\Markdown\Markdown;
 use App\Support\CommunitySettings;
 use Astral\AuthExtra\Throttle\CacheThrottleStore;
 use Astral\AuthExtra\Throttle\ThrottleStoreInterface;
@@ -99,6 +101,14 @@ final class AppServiceProvider implements ServiceProviderInterface
 
         $view = $container->make(View::class);
         $view->share('community', $container->make(CommunitySettings::class));
+        $view->share('theme', (string) ($appConfig['nova_theme'] ?? 'maroon-light'));
+        $view->share('mode', (string) ($appConfig['nova_mode'] ?? 'light'));
+        $view->share('canvas', (string) ($appConfig['nova_canvas'] ?? 'pale'));
+        $view->share('novaAssetBase', '/assets/nova');
+        $view->share('novaCss', '/assets/nova/nova.css?v=1.5.0');
+
+        $container->singleton(Markdown::class, static fn (): Markdown => new Markdown());
+        $view->share('markdown', $container->make(Markdown::class));
 
         $container->singleton(ForumDao::class, fn (Container $c) => new ForumDao($c->make(PDO::class)));
         $container->singleton(TopicDao::class, fn (Container $c) => new TopicDao($c->make(PDO::class)));
@@ -192,6 +202,11 @@ final class AppServiceProvider implements ServiceProviderInterface
             $c->make(PostDao::class),
             $c->make(ForumModerationLogDao::class),
             $c->make(ForumPermissionService::class),
+        ));
+
+        $container->bind(HelpController::class, fn (Container $c) => new HelpController(
+            view:     $c->make(View::class),
+            markdown: $c->make(Markdown::class),
         ));
 
         $container->bind(HomeController::class, fn (Container $c) => new HomeController(

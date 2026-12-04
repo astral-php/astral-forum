@@ -5,6 +5,21 @@ Toutes les modifications notables d’**astral-forum** sont documentées ici.
 Le format s’inspire de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/),
 et ce projet adhère au [Semantic Versioning](https://semver.org/lang/fr/).
 
+## [1.2.0] — 2026-12-04 (feuille 2.2 · lot 2.3)
+
+### Ajouté
+
+- **Markdown** assaini sur posts et FAQ (`league/commonmark` ^2.10, HTML strip)
+- Aide utilisateur `/help/markdown` + `docs/MARKDOWN.md`
+- Seed démo contenu : `php bin/seed-demo-content.php` (sujets + FAQ exemple)
+- Polish UI : fil d’Ariane, empty states + CTA, styles `.markdown-body`
+- Canvas Nova **pale** (`data-nova-canvas="pale"`)
+
+### Modifié
+
+- Dépendances : `astral-nova-design:^1.2` · `astral-cache:^0.2` · assets Nova CSS **1.5**
+- `forum.css` : fond de page via `--nova-background` (respect du canvas pale)
+
 ## [1.1.0] — 2026-11-15 (feuille 2.2 · Phase 2.1)
 
 ### Ajouté
@@ -17,14 +32,6 @@ et ce projet adhère au [Semantic Versioning](https://semver.org/lang/fr/).
 ### Notes
 
 - News site : reportée en fin de vague migrations apps (lot 2.2).
-
-## [Unreleased]
-
-### Prochaine phase produit (lot 2.3)
-
-- Markdown assaini + doc utilisateur (sans IA).
-- Polish UI restant (empty states, mobile, breadcrumbs).
-- Seed démo contenu (sujets d’exemple).
 
 ## [1.0.0] - 2026-11-01
 

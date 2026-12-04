@@ -13,10 +13,16 @@ $canSoftDelete = $canSoftDelete ?? [];
 $subscribed = $subscribed ?? false;
 ?>
 <section>
-    <p style="margin:0 0 0.35rem">
-        <a href="/forums/<?= htmlspecialchars($forum->slug, ENT_QUOTES, 'UTF-8') ?>">← <?= htmlspecialchars($forum->name, ENT_QUOTES, 'UTF-8') ?></a>
-    </p>
     <?php $isFaq = $forum->isFaq(); ?>
+    <nav class="forum-breadcrumb" aria-label="Fil d’Ariane">
+        <a href="/">Accueil</a>
+        <span aria-hidden="true">/</span>
+        <a href="/forums">Forums</a>
+        <span aria-hidden="true">/</span>
+        <a href="/forums/<?= htmlspecialchars($forum->slug, ENT_QUOTES, 'UTF-8') ?>"><?= htmlspecialchars($forum->name, ENT_QUOTES, 'UTF-8') ?></a>
+        <span aria-hidden="true">/</span>
+        <span aria-current="page"><?= htmlspecialchars($topic->title, ENT_QUOTES, 'UTF-8') ?></span>
+    </nav>
     <div class="page-intro">
         <h1><?= htmlspecialchars($topic->title, ENT_QUOTES, 'UTF-8') ?></h1>
         <p class="topic-intro-meta">
@@ -95,7 +101,7 @@ $subscribed = $subscribed ?? false;
                         </form>
                     <?php endif ?>
                 </header>
-                <div class="body"><?= htmlspecialchars($post->content, ENT_QUOTES, 'UTF-8') ?></div>
+                <div class="body markdown-body"><?= $markdown->toHtml($post->content) ?></div>
             </article>
         <?php endforeach ?>
     </div>
@@ -108,6 +114,7 @@ $subscribed = $subscribed ?? false;
                 <div class="field">
                     <label for="content">Message</label>
                     <textarea class="input" id="content" name="content" required rows="5"></textarea>
+                    <?php require BASE_PATH . '/views/partials/markdown-hint.php'; ?>
                     <?php if (!empty($errors['content'])): ?>
                         <p class="field-error"><?= htmlspecialchars((string) $errors['content'][0], ENT_QUOTES, 'UTF-8') ?></p>
                     <?php endif ?>

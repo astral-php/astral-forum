@@ -11,7 +11,7 @@
         </p>
     </div>
     <div style="white-space:pre-wrap;border:1px solid var(--line);border-radius:0.85rem;padding:1rem;margin:1rem 0;background:var(--panel)">
-        <?= htmlspecialchars($submission->description, ENT_QUOTES, 'UTF-8') ?>
+        <div class="markdown-body"><?= $markdown->toHtml($submission->description) ?></div>
     </div>
 
     <div class="form-stack" style="max-width:28rem">

@@ -1,6 +1,6 @@
 # astral-forum — Roadmap produit
 
-> **1.0.0** livré. Prochaine phase : Markdown, polish UI, seed contenu.
+> **1.2.0** livré (2026-12-04) — Markdown · seed · polish · canvas pale · nova-design ^1.2.
 
 ## Jalons
 
@@ -42,15 +42,15 @@ Hors wizard : couleurs, mails, atouts, forums spécialisés, logo.
 8. ~~Docs 1.0~~ ✅ `docs/INSTALL.md` · `docs/FAQ.md`
 9. ~~Setup 1re visite admin~~ ✅ `/admin/setup`
 
-## Prochaine phase (post-1.0)
+## Lot 2.3 (feuille 2.2) — ✅ **1.2.0**
 
-À reprendre quand on revient sur le forum :
+| # | Item | Statut |
+|---|------|--------|
+| 10 | Markdown assaini + `/help/markdown` + `docs/MARKDOWN.md` | ✅ |
+| 13 | Polish UI (empty states, breadcrumbs, `.markdown-body`, canvas pale) | ✅ |
+| 14 | Seed démo `php bin/seed-demo-content.php` | ✅ |
 
-| # | Item |
-|---|------|
-| 10 | Markdown assaini + doc utilisateur (titres, liens, tableaux, listes, citations, code). **Pas d’IA.** |
-| 13 | Polish UI restant (empty states, mobile, breadcrumbs) |
-| 14 | Seed démo contenu (sujets d’exemple) |
+SPEC : `astral-informations/.../SPEC-2.3-produit.md`
 
 Déjà livré en P1 avant 1.0 :
 

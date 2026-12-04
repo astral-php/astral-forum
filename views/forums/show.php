@@ -7,7 +7,13 @@ $canWriteFaq = $canWriteFaq ?? false;
 $isFaq = $forum->isFaq();
 ?>
 <section>
-    <p style="margin:0 0 1rem"><a href="/forums">← Tous les forums</a></p>
+    <nav class="forum-breadcrumb" aria-label="Fil d’Ariane">
+        <a href="/">Accueil</a>
+        <span aria-hidden="true">/</span>
+        <a href="/forums">Forums</a>
+        <span aria-hidden="true">/</span>
+        <span aria-current="page"><?= htmlspecialchars($forum->name, ENT_QUOTES, 'UTF-8') ?></span>
+    </nav>
     <div class="page-intro">
         <span class="eyebrow"><?= $isFaq ? 'FAQ' : 'Forum' ?></span>
         <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:1rem">
@@ -32,7 +38,21 @@ $isFaq = $forum->isFaq();
 
     <?php if ($topics === []): ?>
         <div class="empty-state">
-            <?= $isFaq ? 'Aucune FAQ publiée pour le moment.' : 'Aucun sujet publié dans ce forum pour le moment.' ?>
+            <p class="empty-state-title">
+                <?= $isFaq ? 'Aucune FAQ publiée' : 'Aucun sujet pour l’instant' ?>
+            </p>
+            <p>
+                <?= $isFaq
+                    ? 'Les FAQ validées par l’équipe apparaîtront ici.'
+                    : 'Soyez le premier à lancer une discussion dans ce forum.' ?>
+            </p>
+            <?php if ($isFaq && $canWriteFaq): ?>
+                <a class="btn btn-primary" href="/faq/proposals/create">Rédiger une FAQ</a>
+            <?php elseif (!$isFaq && $canCreateTopic): ?>
+                <a class="btn btn-primary" href="/forums/<?= htmlspecialchars($forum->slug, ENT_QUOTES, 'UTF-8') ?>/topics/create">＋ Nouveau sujet</a>
+            <?php elseif (!$auth->check()): ?>
+                <a class="btn btn-ghost" href="/login">Se connecter</a>
+            <?php endif ?>
         </div>
     <?php else: ?>
         <ul class="topic-list">

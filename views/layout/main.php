@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="fr" data-nova-theme="maroon-light" data-nova-mode="light">
+<html lang="fr" data-nova-theme="maroon-light" data-nova-mode="light" data-nova-canvas="pale" data-theme="light">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -7,9 +7,9 @@
     <meta name="theme-color" content="#9f1239">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,600;0,9..40,700;1,9..40,400&family=Fraunces:opsz,wght@9..144,600;9..144,700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="/assets/nova/nova.css?v=1.1.0">
+    <link rel="stylesheet" href="/assets/nova/nova.css?v=1.5.0">
     <link rel="stylesheet" href="/assets/nova/nova-icons.css?v=1.1.0">
-    <link rel="stylesheet" href="/assets/css/forum.css">
+    <link rel="stylesheet" href="/assets/css/forum.css?v=1.2.0-pale2">
 </head>
 <?php
 $path = (string) (parse_url($_SERVER['REQUEST_URI'] ?? '/', PHP_URL_PATH) ?: '/');

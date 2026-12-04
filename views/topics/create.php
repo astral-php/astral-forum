@@ -24,6 +24,7 @@ $old = $old ?? [];
             <div class="field">
                 <label for="content">Message</label>
                 <textarea class="input" id="content" name="content" required rows="8"><?= htmlspecialchars((string) ($old['content'] ?? ''), ENT_QUOTES, 'UTF-8') ?></textarea>
+                <?php require BASE_PATH . '/views/partials/markdown-hint.php'; ?>
                 <?php if (!empty($errors['content'])): ?>
                     <p class="field-error"><?= htmlspecialchars((string) $errors['content'][0], ENT_QUOTES, 'UTF-8') ?></p>
                 <?php endif ?>

@@ -2,8 +2,9 @@
 :root {
   --ink: var(--nova-text, #24171c);
   --muted: var(--nova-text-muted, #78666d);
-  --paper: var(--nova-surface, #fff5f7);
-  --panel: var(--nova-background, #fff);
+  /* Page = canvas Nova (--nova-background). Pale → blanc. */
+  --paper: var(--nova-background, #ffffff);
+  --panel: var(--nova-card-bg, var(--nova-surface, #ffffff));
   --line: var(--nova-border, #eedde4);
   --accent: var(--nova-primary, #9f1239);
   --accent-dark: var(--nova-primary-hover, #7f0e2d);
@@ -19,10 +20,8 @@ body {
   min-height: 100vh;
   font-family: "DM Sans", system-ui, sans-serif;
   color: var(--ink);
-  background:
-    radial-gradient(ellipse 680px 340px at 5% 0%, rgba(248, 226, 233, .82), transparent 72%),
-    radial-gradient(ellipse 620px 300px at 100% 5%, rgba(246, 235, 239, .9), transparent 70%),
-    var(--paper);
+  /* Respecte data-nova-canvas="pale" (nova.css → --nova-background: #fff) */
+  background: var(--nova-background, #ffffff);
 }
 a { color: var(--accent); text-decoration: none; }
 a:hover { text-decoration: underline; }
@@ -239,6 +238,22 @@ a.forum-card:hover { transform: translateY(-2px); border-color: #dba9ba; box-sha
 .empty-state {
   padding: 2rem; text-align: center; color: var(--muted);
   border: 1px dashed #dfc4ce; border-radius: 1rem; background: rgba(255, 255, 255, .65);
+  display: grid; gap: .75rem; justify-items: center;
+}
+.empty-state-title {
+  margin: 0; color: var(--ink); font-family: Fraunces, Georgia, serif;
+  font-size: 1.25rem; font-weight: 700;
+}
+.empty-state p { margin: 0; max-width: 28rem; line-height: 1.5; }
+.forum-breadcrumb {
+  display: flex; flex-wrap: wrap; align-items: center; gap: .4rem .55rem;
+  margin: 0 0 1rem; font-size: .85rem; color: var(--muted);
+}
+.forum-breadcrumb a { color: var(--muted); }
+.forum-breadcrumb a:hover { color: var(--accent); }
+.forum-breadcrumb [aria-current="page"] {
+  color: var(--ink); font-weight: 600;
+  max-width: 100%; overflow-wrap: anywhere;
 }
 
 /* Forms */
@@ -279,7 +294,56 @@ textarea.input { min-height: 7rem; resize: vertical; }
   padding: 1rem 1.15rem; box-shadow: var(--shadow-card);
 }
 .post-card header { font-size: .8rem; color: var(--muted); margin-bottom: .5rem; }
-.post-card .body { white-space: pre-wrap; line-height: 1.55; }
+.post-card .body { line-height: 1.6; overflow-wrap: anywhere; }
+.markdown-body { line-height: 1.65; overflow-wrap: anywhere; }
+.markdown-body > *:first-child { margin-top: 0; }
+.markdown-body > *:last-child { margin-bottom: 0; }
+.markdown-body p,
+.markdown-body ul,
+.markdown-body ol { margin: 0 0 .85rem; }
+.markdown-body ul,
+.markdown-body ol { padding-left: 1.25rem; }
+.markdown-body h2,
+.markdown-body h3 {
+  margin: 1.15rem 0 .55rem;
+  font-family: Fraunces, Georgia, serif;
+  font-weight: 700;
+  color: var(--ink);
+  line-height: 1.25;
+}
+.markdown-body h2 { font-size: 1.2rem; }
+.markdown-body h3 { font-size: 1.05rem; }
+.markdown-body a { color: var(--accent); }
+.markdown-body blockquote {
+  margin: 0 0 .85rem; padding: .55rem .85rem;
+  border-left: 3px solid var(--accent);
+  background: var(--accent-soft);
+  border-radius: 0 .65rem .65rem 0;
+  color: var(--ink);
+}
+.markdown-body :not(pre) > code {
+  padding: .1rem .35rem; border-radius: .35rem;
+  background: #fff4f7; border: 1px solid var(--line);
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: .86em;
+}
+.markdown-body pre {
+  margin: 0 0 1rem; padding: .85rem 1rem; overflow-x: auto;
+  border-radius: .75rem; background: #1c1220; color: #f8f0f3;
+  border: 1px solid #3b2433; font-size: .88rem; line-height: 1.55;
+}
+.markdown-body pre code {
+  padding: 0; border: 0; background: transparent; color: inherit;
+  font-size: inherit;
+}
+.markdown-body table {
+  width: 100%; border-collapse: collapse; margin: 0 0 1rem; font-size: .9rem;
+}
+.markdown-body th,
+.markdown-body td {
+  border: 1px solid var(--line); padding: .45rem .65rem; text-align: left;
+}
+.markdown-body th { background: #fff4f7; }
 
 /* Admin shell */
 .admin-chrome {
